@@ -1,0 +1,111 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Book {
+    int id;
+    String title;
+    String author;
+
+    Book(int id, String title, String author) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+    }
+
+    void display() {
+        System.out.println("Book ID: " + id);
+        System.out.println("Title: " + title);
+        System.out.println("Author: " + author);
+        System.out.println("------------------");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<Book> books = new ArrayList<Book>();
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("1.Add Book");
+            System.out.println("2.Remove Book");
+            System.out.println("3.Search Book");
+            System.out.println("4.Display Books");
+            System.out.println("5.Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Title: ");
+                    String title = sc.nextLine();
+
+                    System.out.print("Enter Author: ");
+                    String author = sc.nextLine();
+
+                    books.add(new Book(id, title, author));
+                    System.out.println("Book Added");
+                    break;
+
+                case 2:
+                    System.out.print("Enter ID to remove: ");
+                    int rid = sc.nextInt();
+                    boolean removed = false;
+
+                    for (int i = 0; i < books.size(); i++) {
+                        if (books.get(i).id == rid) {
+                            books.remove(i);
+                            removed = true;
+                            System.out.println("Book Removed");
+                            break;
+                        }
+                    }
+
+                    if (!removed)
+                        System.out.println("Book Not Found");
+                    break;
+
+                case 3:
+                    System.out.print("Enter Title to search: ");
+                    String search = sc.nextLine();
+                    boolean found = false;
+
+                    for (Book b : books) {
+                        if (b.title.equalsIgnoreCase(search)) {
+                            b.display();
+                            found = true;
+                        }
+                    }
+
+                    if (!found)
+                        System.out.println("Book Not Found");
+                    break;
+
+                case 4:
+                    if (books.isEmpty()) {
+                        System.out.println("No Books Available");
+                    } else {
+                        for (Book b : books) {
+                            b.display();
+                        }
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Exit");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
